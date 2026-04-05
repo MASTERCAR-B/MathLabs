@@ -490,7 +490,7 @@ const pool_leyes = [
 export const UNIT1: Unit = {
   id: 'u1',
   title: 'LOGICA PROPOSICIONAL',
-  color: '#5b7fbf',
+  color: '#c04040',
   modules: [
     { id: 'prop', title: 'Proposiciones y Conectivos', icon: '∧', pool: pool_prop },
     { id: 'tv', title: 'Tablas de Verdad', icon: 'T/F', pool: pool_tv },

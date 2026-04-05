@@ -422,7 +422,7 @@ const pool_dem: { q: string; a: string; w: string[] }[] = [
 export const UNIT4: Unit = {
   id: 'u4',
   title: 'METODOS DE DEMOSTRACION',
-  color: '#8a6a5a',
+  color: '#a05050',
   modules: [
     { id: 'met', title: 'Métodos de Demostración', icon: 'H⇒T', pool: pool_met },
     { id: 'ind', title: 'Inducción y Sumatoria', icon: 'Σ', pool: pool_ind },

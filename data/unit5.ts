@@ -417,7 +417,7 @@ const pool_calc: { q: string; a: string; w: string[] }[] = [
 export const UNIT5: Unit = {
   id: 'u5',
   title: 'NUMEROS COMPLEJOS',
-  color: '#6a7abf',
+  color: '#cc4444',
   modules: [
     { id: 'intro', title: 'Forma Binómica', icon: 'a+bi', pool: pool_intro },
     { id: 'geo', title: 'Conjugado y Módulo', icon: '|z|', pool: pool_geo },

@@ -29,7 +29,7 @@ export default function SplashPageClient() {
           className="pxf"
           style={{
             fontSize: '1.2rem',
-            color: 'var(--accent)',
+            color: '#c04040',
             marginBottom: 8,
             letterSpacing: 4,
           }}

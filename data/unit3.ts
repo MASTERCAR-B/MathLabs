@@ -113,7 +113,7 @@ const pool_pot: { q: string; a: string; w: string[] }[] = [
 export const UNIT3: Unit = {
   id: 'u3',
   title: 'NUMEROS REALES',
-  color: '#7a6abf',
+  color: '#b04848',
   modules: [
     { id: 'num', title: 'Conjuntos Numéricos', icon: 'ℝ', pool: pool_num },
     { id: 'int', title: 'Intervalos e Inecuaciones', icon: '[a,b]', pool: pool_int },

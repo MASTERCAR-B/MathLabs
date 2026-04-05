@@ -453,7 +453,7 @@ const pool_venn: { q: string; a: string; w: string[] }[] = [
 export const UNIT2: Unit = {
   id: 'u2',
   title: 'TEORIA DE CONJUNTOS',
-  color: '#4a8a8a',
+  color: '#d05a5a',
   modules: [
     { id: 'conj', title: 'Conjuntos y Notación', icon: '{ }', pool: pool_conj },
     { id: 'ops', title: 'Operaciones entre Conjuntos', icon: '∪', pool: pool_ops },
