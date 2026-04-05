@@ -59,7 +59,7 @@ export default function SplashPageClient() {
       </div>
 
       <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t3)', letterSpacing: 3, marginBottom: 40 }}>
-        — MATEMATICA PIXEL—ART —
+        — MATEMATICA —
       </div>
 
       {/* Decorative math ring */}
