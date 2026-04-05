@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Press_Start_2P, VT323 } from 'next/font/google'
 import StoreHydration from '@/components/StoreHydration'
+import BackgroundSymbols from '@/components/ui/BackgroundSymbols'
 import './globals.css'
 
 const pixel = Press_Start_2P({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${pixel.variable} ${body.variable}`}>
       <body>
         <StoreHydration />
+        <BackgroundSymbols />
         <div className="scanlines" />
         {children}
       </body>

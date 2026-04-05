@@ -18,6 +18,7 @@
   --red:      #c05050;
   --amber:    #b09050;
   --gold:     #c0a050;
+  --glow:     rgba(192, 64, 64, 0.15);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +32,32 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ── Subtle background grid ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(192, 64, 64, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 64, 64, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Radial vignette ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+}
+
 #app {
+  position: relative;
+  z-index: 1;
   max-width: 540px;
   margin: 0 auto;
   padding: 16px 14px 70px;
@@ -42,12 +68,17 @@ html, body {
   font-family: var(--font-pixel), monospace;
 }
 
+/* ── Panels with subtle gradient ── */
 .px-panel {
-  background: var(--panel);
+  background: linear-gradient(135deg, var(--panel) 0%, #1a0e0e 100%);
   border: 1px solid var(--bdr);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.px-panel:hover {
+  border-color: #3a2424;
 }
 
 /* ── Buttons ── */
@@ -58,19 +89,20 @@ html, body {
   border-radius: 6px;
   padding: 14px 24px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.2s;
   background: var(--bg3);
   color: var(--t1);
 }
-.btn:hover { background: var(--bg2); border-color: var(--accent); }
+.btn:hover { background: var(--bg2); border-color: var(--accent); box-shadow: 0 0 12px var(--glow); }
 .btn:active { transform: scale(0.97); }
 
 .btn-p {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, #982e2e 100%);
   color: #fff;
   border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(192, 64, 64, 0.25);
 }
-.btn-p:hover { background: #a03030; }
+.btn-p:hover { background: linear-gradient(135deg, #d04848 0%, #a03030 100%); box-shadow: 0 4px 20px rgba(192, 64, 64, 0.4); }
 
 .btn-s {
   background: transparent;
@@ -113,6 +145,7 @@ html, body {
   font-size: 0.6rem;
   padding: 8px 12px;
   cursor: pointer;
+  transition: all 0.15s;
 }
 .topbar .back:hover { border-color: var(--accent); color: var(--t1); }
 .topbar h2 {
@@ -138,16 +171,24 @@ html, body {
   font-family: var(--font-pixel), monospace;
   font-size: 0.65rem;
   margin-top: 12px;
+  animation: feedbackPop 0.3s ease-out;
 }
 .feedback-bar.correct {
   background: rgba(90, 154, 106, 0.15);
   border: 1px solid var(--green);
   color: var(--green);
+  box-shadow: 0 0 16px rgba(90, 154, 106, 0.2);
 }
 .feedback-bar.wrong {
   background: rgba(176, 85, 85, 0.15);
   border: 1px solid var(--red);
   color: var(--red);
+  box-shadow: 0 0 16px rgba(176, 85, 85, 0.2);
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 /* ── Progress bar ── */
@@ -160,8 +201,9 @@ html, body {
 .progress-fill {
   height: 100%;
   border-radius: 4px;
-  transition: width 0.3s ease;
-  background: var(--accent);
+  transition: width 0.4s ease;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  box-shadow: 0 0 8px var(--glow);
 }
 
 /* ── Option buttons ── */
@@ -173,26 +215,30 @@ html, body {
   margin-bottom: 8px;
   border: 1px solid var(--bdr);
   border-radius: 6px;
-  background: var(--panel);
+  background: linear-gradient(135deg, var(--panel) 0%, #1a0e0e 100%);
   color: var(--t1);
   font-family: var(--font-body), monospace;
   font-size: 1.15rem;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: all 0.15s;
   line-height: 1.4;
 }
 .opt-btn:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--bg3);
+  box-shadow: 0 0 10px var(--glow);
+  transform: translateX(4px);
 }
 .opt-btn:disabled { cursor: default; opacity: 0.85; }
 .opt-btn.correct-pick {
   border-color: var(--green);
   background: rgba(90, 154, 106, 0.12);
+  box-shadow: 0 0 14px rgba(90, 154, 106, 0.2);
 }
 .opt-btn.wrong-pick {
   border-color: var(--red);
   background: rgba(176, 85, 85, 0.12);
+  box-shadow: 0 0 14px rgba(176, 85, 85, 0.2);
 }
 .opt-btn.correct-reveal {
   border-color: var(--green);
@@ -208,8 +254,8 @@ html, body {
     0deg,
     transparent,
     transparent 3px,
-    rgba(0, 0, 0, 0.03) 3px,
-    rgba(0, 0, 0, 0.03) 4px
+    rgba(0, 0, 0, 0.04) 3px,
+    rgba(0, 0, 0, 0.04) 4px
   );
 }
 
@@ -220,5 +266,39 @@ html, body {
   justify-content: center;
   font-size: 2rem;
 }
-.stars .on { color: var(--gold); }
+.stars .on { color: var(--gold); text-shadow: 0 0 10px rgba(192, 160, 80, 0.5); }
 .stars .off { color: var(--t3); opacity: 0.3; }
+
+/* ── Glow text helper ── */
+.glow-red { text-shadow: 0 0 12px rgba(192, 64, 64, 0.5); }
+.glow-green { text-shadow: 0 0 12px rgba(90, 154, 106, 0.5); }
+
+/* ── Floating symbols animation (used by BackgroundSymbols) ── */
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.12; }
+  90% { opacity: 0.12; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.float-symbol {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  font-family: var(--font-body), monospace;
+  color: var(--accent);
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+/* ── Pulse animation for module icons ── */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ── Card hover lift ── */
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 8px var(--glow);
+}
