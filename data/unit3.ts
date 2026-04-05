@@ -1,4 +1,102 @@
-import type { Unit } from '@/types'
+import type { Unit, TheorySection } from '@/types'
+
+/* ------------------------------------------------------------------ */
+/*  Teoría – Conjuntos Numéricos                                      */
+/* ------------------------------------------------------------------ */
+const theory_num: TheorySection[] = [
+  {
+    t: 'Números Naturales (ℕ)',
+    body: 'Los números naturales son los que usamos para contar:\nℕ = {1, 2, 3, 4, ...}\n\nSi incluimos el cero, escribimos:\nℕ₀ = ℕ ∪ {0} = {0, 1, 2, 3, ...}\n\nEjemplo: la cantidad de alumnos en un aula es un número natural.',
+  },
+  {
+    t: 'Números Enteros (ℤ)',
+    body: 'Los enteros amplían los naturales incorporando el cero y los negativos:\nℤ = {..., −3, −2, −1, 0, 1, 2, 3, ...}\n\nCada número n tiene un opuesto −n que satisface:\nn + (−n) = 0\n\nEjemplo: el opuesto de 5 es −5, y el opuesto de −3 es 3.',
+  },
+  {
+    t: 'Números Racionales (ℚ)',
+    body: 'Un número racional es todo aquel que puede expresarse como fracción:\nℚ = { p/q : p ∈ ℤ, q ∈ ℤ, q ≠ 0 }\n\nIncluye decimales exactos y periódicos.\n\nEjemplos:\n• 3/4 = 0,75 (decimal exacto)\n• 1/3 = 0,333... (decimal periódico)\n• −7 = −7/1 (todo entero es racional)',
+  },
+  {
+    t: 'Números Irracionales (I)',
+    body: 'Son decimales infinitos no periódicos; no pueden escribirse como fracción p/q.\n\nEjemplos clásicos:\n• √2 ≈ 1,41421356...\n• π ≈ 3,14159265...\n• e ≈ 2,71828182...\n\nSi una raíz cuadrada no es exacta, el resultado es irracional.',
+  },
+  {
+    t: 'Números Reales (ℝ) y la cadena de inclusión',
+    body: 'El conjunto de los números reales reúne racionales e irracionales:\nℝ = ℚ ∪ I\n\nCadena de inclusión:\nℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ\n\nEs decir, todo natural es entero, todo entero es racional y todo racional es real.',
+  },
+  {
+    t: 'Propiedades de las operaciones',
+    body: 'Para la suma y la multiplicación en ℝ se cumplen:\n\n• Conmutativa: a + b = b + a ; a · b = b · a\n• Asociativa: (a + b) + c = a + (b + c)\n• Distributiva: a · (b + c) = a·b + a·c\n• Elemento neutro: suma → 0 ; producto → 1\n• Inverso aditivo de a: −a (a + (−a) = 0)\n• Inverso multiplicativo de a (a ≠ 0): 1/a (a · 1/a = 1)',
+  },
+  {
+    t: 'Divisibilidad, MCD y MCM',
+    body: 'Un número a es divisible por b si existe k entero tal que a = b·k.\n\nNúmeros primos: solo divisibles por 1 y por sí mismos (2, 3, 5, 7, 11, ...).\n\nMCD (Máximo Común Divisor): el mayor número que divide a ambos.\n• Ejemplo: MCD(12, 18) = 6\n\nMCM (Mínimo Común Múltiplo): el menor múltiplo positivo común.\n• Ejemplo: MCM(4, 6) = 12\n\nRelación útil: MCD(a, b) × MCM(a, b) = a × b',
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/*  Teoría – Intervalos e Inecuaciones                                */
+/* ------------------------------------------------------------------ */
+const theory_int: TheorySection[] = [
+  {
+    t: 'Tipos de intervalos',
+    body: 'Un intervalo es un subconjunto de ℝ formado por todos los números entre dos extremos.\n\n• Abierto (a, b): a < x < b — no incluye los extremos.\n• Cerrado [a, b]: a ≤ x ≤ b — incluye ambos extremos.\n• Semiabierto [a, b): a ≤ x < b — incluye solo el izquierdo.\n• Semiabierto (a, b]: a < x ≤ b — incluye solo el derecho.\n\nEjemplo: [2, 5) contiene 2, 3, 4 y todos los reales entre ellos, pero no incluye 5.',
+  },
+  {
+    t: 'Intervalos infinitos',
+    body: 'Cuando un extremo se extiende sin límite, usamos el símbolo ∞:\n\n• (−∞, a]: todos los reales menores o iguales a a.\n• [a, +∞): todos los reales mayores o iguales a a.\n• (−∞, a) y (a, +∞): sin incluir el extremo a.\n• (−∞, +∞) = ℝ (toda la recta real).\n\nImportante: ∞ no es un número real, por eso siempre va con paréntesis, nunca con corchete.',
+  },
+  {
+    t: 'Unión e intersección de intervalos',
+    body: 'Unión (A ∪ B): todos los elementos que están en A o en B (o en ambos).\nIntersección (A ∩ B): solo los elementos que están en A y en B simultáneamente.\n\nEjemplos:\n• [1, 4] ∪ [3, 7] = [1, 7]\n• (−∞, 3] ∩ [1, +∞) = [1, 3]\n• (1, 3) ∩ (2, 4) = (2, 3)',
+  },
+  {
+    t: 'Inecuaciones lineales',
+    body: 'Resolver una inecuación es hallar el conjunto de valores de x que la satisfacen.\n\nReglas clave:\n• Se opera igual que en ecuaciones, pero al multiplicar o dividir por un número negativo se invierte el sentido de la desigualdad.\n\nEjemplo: −3x ≤ 9\nDividimos por −3 (invertimos): x ≥ −3\nSolución: [−3, +∞)\n\nEjemplo: 2x − 1 < 5 → 2x < 6 → x < 3\nSolución: (−∞, 3)',
+  },
+  {
+    t: 'Valor absoluto y distancia',
+    body: 'El valor absoluto representa distancia en la recta numérica.\n\n• |x| < a ⟺ −a < x < a (intervalo abierto centrado en 0)\n• |x| > a ⟺ x < −a o x > a\n• |x − c| < r ⟺ c − r < x < c + r (entorno de radio r alrededor de c)\n\nEjemplo: |x − 1| < 2 ⟺ −1 < x < 3, es decir x ∈ (−1, 3).',
+  },
+  {
+    t: 'Representación en la recta numérica',
+    body: 'Los intervalos se representan gráficamente sobre una recta:\n\n• Círculo lleno ● en un extremo: el punto está incluido (corchete).\n• Círculo vacío ○ en un extremo: el punto no está incluido (paréntesis).\n• Flecha hacia la derecha o izquierda: el intervalo se extiende al infinito.\n\nEjemplo: (−2, 4] se dibuja con ○ en −2 y ● en 4, sombreando entre ambos.',
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/*  Teoría – Potencias y Valor Absoluto                               */
+/* ------------------------------------------------------------------ */
+const theory_pot: TheorySection[] = [
+  {
+    t: 'Definición de potencia',
+    body: 'La potencia aⁿ significa multiplicar la base a por sí misma n veces:\naⁿ = a × a × ... × a (n factores)\n\nEjemplo: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32\n\nCasos especiales:\n• a¹ = a\n• a⁰ = 1 (siempre que a ≠ 0)\n• 0⁰ queda indefinido.',
+  },
+  {
+    t: 'Propiedades de potencias',
+    body: 'Para bases iguales:\n• aᵐ · aⁿ = aᵐ⁺ⁿ (producto → se suman exponentes)\n• aᵐ / aⁿ = aᵐ⁻ⁿ (cociente → se restan exponentes)\n• (aᵐ)ⁿ = aᵐ·ⁿ (potencia de potencia → se multiplican)\n\nPara exponentes iguales:\n• (a · b)ⁿ = aⁿ · bⁿ\n• (a / b)ⁿ = aⁿ / bⁿ\n\nExponente negativo:\n• a⁻ⁿ = 1/aⁿ\n\nEjemplo: 3⁻² = 1/3² = 1/9',
+  },
+  {
+    t: 'Raíces y exponentes fraccionarios',
+    body: 'La raíz n-ésima se define como:\nⁿ√a = a^(1/n)\n\nEjemplos:\n• √16 = 16^(1/2) = 4\n• ³√27 = 27^(1/3) = 3\n• 8^(2/3) = (³√8)² = 2² = 4\n\nPropiedades de raíces:\n• √(a · b) = √a · √b\n• √(a / b) = √a / √b\n• ⁿ√(aᵐ) = a^(m/n)',
+  },
+  {
+    t: 'Racionalización',
+    body: 'Racionalizar es eliminar raíces del denominador.\n\nCaso 1 — Denominador simple:\n1/√3 = (1 · √3) / (√3 · √3) = √3/3\n\nCaso 2 — Denominador con suma o resta (conjugado):\n2/(√5 − 1): se multiplica por (√5 + 1)/(√5 + 1)\n= 2(√5 + 1) / (5 − 1) = 2(√5 + 1)/4 = (√5 + 1)/2\n\nEl conjugado de (a + √b) es (a − √b), y viceversa.',
+  },
+  {
+    t: 'Valor absoluto',
+    body: 'El valor absoluto de a se define:\n|a| = a si a ≥ 0\n|a| = −a si a < 0\n\nEquivalencia útil: |a| = √(a²)\n\nEjemplos:\n• |5| = 5\n• |−7| = 7\n• |0| = 0',
+  },
+  {
+    t: 'Propiedades del valor absoluto',
+    body: 'Para todo a, b ∈ ℝ:\n\n• |a| ≥ 0 (siempre no negativo)\n• |a · b| = |a| · |b|\n• |a / b| = |a| / |b| (b ≠ 0)\n• |a + b| ≤ |a| + |b| (desigualdad triangular)\n\nLa desigualdad triangular es fundamental: la \"distancia\" del paso directo nunca supera la suma de las distancias parciales.\n\nEjemplo: |3 − 8| = |−5| = 5 ≤ |3| + |−8| = 11 ✓',
+  },
+  {
+    t: 'Factorial',
+    body: 'El factorial de un entero no negativo n es:\nn! = n × (n − 1) × (n − 2) × ... × 2 × 1\n\nCasos:\n• 5! = 5 × 4 × 3 × 2 × 1 = 120\n• 3! = 6\n• 1! = 1\n• 0! = 1 (por convención)\n\nPropiedad útil: n! = n × (n − 1)!\nEjemplo: 6!/5! = 6',
+  },
+]
 
 /* ------------------------------------------------------------------ */
 /*  Módulo 1 – Conjuntos Numéricos                                    */
@@ -115,8 +213,8 @@ export const UNIT3: Unit = {
   title: 'NUMEROS REALES',
   color: '#b04848',
   modules: [
-    { id: 'num', title: 'Conjuntos Numéricos', icon: 'ℝ', pool: pool_num },
-    { id: 'int', title: 'Intervalos e Inecuaciones', icon: '[a,b]', pool: pool_int },
-    { id: 'pot', title: 'Potencias y Valor Absoluto', icon: 'xⁿ', pool: pool_pot },
+    { id: 'num', title: 'Conjuntos Numéricos', icon: 'ℝ', theory: theory_num, pool: pool_num },
+    { id: 'int', title: 'Intervalos e Inecuaciones', icon: '[a,b]', theory: theory_int, pool: pool_int },
+    { id: 'pot', title: 'Potencias y Valor Absoluto', icon: 'xⁿ', theory: theory_pot, pool: pool_pot },
   ],
 }

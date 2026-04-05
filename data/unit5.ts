@@ -414,13 +414,148 @@ const pool_calc: { q: string; a: string; w: string[] }[] = [
 ]
 
 /* ================================================================== */
+/*  Teoría – Forma Binómica                                            */
+/* ================================================================== */
+
+const theory_intro: { t: string; body: string }[] = [
+  {
+    t: 'Motivación: ¿por qué los complejos?',
+    body:
+      'En los números reales, ecuaciones como x² + 1 = 0 no tienen solución, porque ningún real elevado al cuadrado da un valor negativo.\n\n' +
+      'Para resolver este problema se introduce la unidad imaginaria i, definida por la propiedad:\n\n' +
+      'i² = −1\n\n' +
+      'Con esta definición se construye el conjunto de los números complejos ℂ, que extiende a ℝ.',
+  },
+  {
+    t: 'Definición de número complejo',
+    body:
+      'Un número complejo z se define como un par ordenado (a, b) con a, b ∈ ℝ.\n\n' +
+      'Forma binómica: z = a + bi\n\n' +
+      '• Re(z) = a → parte real.\n' +
+      '• Im(z) = b → parte imaginaria (es un número real, no incluye la i).\n\n' +
+      'Dos complejos son iguales si y solo si sus partes reales y sus partes imaginarias coinciden.',
+  },
+  {
+    t: 'Casos particulares',
+    body:
+      '• Complejo real: z = (a, 0) = a + 0i = a. Su parte imaginaria es 0.\n' +
+      '  Todo número real es un complejo con Im(z) = 0, por lo que ℝ ⊂ ℂ.\n\n' +
+      '• Imaginario puro: z = (0, b) = 0 + bi = bi. Su parte real es 0 (con b ≠ 0).\n\n' +
+      '• El cero complejo: z = (0, 0) = 0 + 0i = 0.',
+  },
+  {
+    t: 'Potencias de la unidad imaginaria',
+    body:
+      'Las potencias de i siguen un ciclo de período 4:\n\n' +
+      '• i¹ = i\n' +
+      '• i² = −1\n' +
+      '• i³ = i² · i = −1 · i = −i\n' +
+      '• i⁴ = i² · i² = (−1)(−1) = 1\n\n' +
+      'A partir de i⁴ = 1, el patrón se repite: i⁵ = i, i⁶ = −1, i⁷ = −i, i⁸ = 1, …\n\n' +
+      'Para calcular iⁿ: dividir n entre 4 y usar el resto r → iⁿ = iʳ.',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Conjugado y Módulo                                        */
+/* ================================================================== */
+
+const theory_geo: { t: string; body: string }[] = [
+  {
+    t: 'Plano complejo',
+    body:
+      'Cada número complejo z = a + bi se representa como un punto (a, b) en el plano:\n\n' +
+      '• Eje horizontal (eje x) → parte real.\n' +
+      '• Eje vertical (eje y) → parte imaginaria.\n\n' +
+      'Este plano se llama plano complejo o diagrama de Argand-Gauss.',
+  },
+  {
+    t: 'Conjugado de un complejo',
+    body:
+      'Dado z = a + bi, su conjugado es z̄ = a − bi.\n\n' +
+      'Geométricamente, conjugar equivale a reflejar el punto respecto del eje real.\n\n' +
+      'Propiedades importantes:\n' +
+      '• z + z̄ = 2·Re(z)\n' +
+      '• z − z̄ = 2i·Im(z)\n' +
+      '• z · z̄ = a² + b² = |z|²\n' +
+      '• El conjugado del conjugado es z: (z̄)̄ = z\n\n' +
+      '• Si z̄ = z, entonces z es real.\n' +
+      '• Si z̄ = −z, entonces z es imaginario puro (o cero).',
+  },
+  {
+    t: 'Opuesto de un complejo',
+    body:
+      'El opuesto de z = a + bi es −z = −a − bi.\n\n' +
+      'Cumple que z + (−z) = 0 (neutro aditivo).\n\n' +
+      'No confundir con el conjugado: el opuesto cambia el signo de ambas partes, mientras que el conjugado solo cambia el signo de la parte imaginaria.',
+  },
+  {
+    t: 'Módulo de un complejo',
+    body:
+      'El módulo (o valor absoluto) de z = a + bi es:\n\n' +
+      '|z| = √(a² + b²)\n\n' +
+      'Representa la distancia desde el origen (0, 0) hasta el punto (a, b) en el plano complejo.\n\n' +
+      'Propiedades:\n' +
+      '• |z| ≥ 0 para todo z ∈ ℂ.\n' +
+      '• |z| = 0 si y solo si z = 0.\n' +
+      '• |z · w| = |z| · |w|.\n' +
+      '• |z̄| = |z|.',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Operaciones en ℂ                                          */
+/* ================================================================== */
+
+const theory_calc: { t: string; body: string }[] = [
+  {
+    t: 'Suma y resta de complejos',
+    body:
+      'Se opera componente a componente:\n\n' +
+      '(a + bi) + (c + di) = (a + c) + (b + d)i\n' +
+      '(a + bi) − (c + di) = (a − c) + (b − d)i\n\n' +
+      'El neutro de la suma es (0, 0) = 0 + 0i.',
+  },
+  {
+    t: 'Producto de complejos',
+    body:
+      'Se aplica la propiedad distributiva y se usa i² = −1:\n\n' +
+      '(a + bi)(c + di) = ac + adi + bci + bdi²\n' +
+      '= ac + adi + bci − bd\n' +
+      '= (ac − bd) + (ad + bc)i\n\n' +
+      'El neutro del producto es (1, 0) = 1 + 0i.',
+  },
+  {
+    t: 'División de complejos',
+    body:
+      'Para dividir z entre w (con w ≠ 0), se multiplica numerador y denominador por el conjugado del denominador:\n\n' +
+      'z/w = (z · w̄) / (w · w̄) = (z · w̄) / |w|²\n\n' +
+      'Ejemplo: (2 + i)/(1 − i)\n' +
+      '= (2 + i)(1 + i) / ((1 − i)(1 + i))\n' +
+      '= (2 + 2i + i + i²) / (1 + 1)\n' +
+      '= (2 + 3i − 1) / 2\n' +
+      '= (1 + 3i) / 2 = 1/2 + 3i/2.',
+  },
+  {
+    t: 'Potencias y ecuaciones en ℂ',
+    body:
+      'Para calcular potencias de complejos se puede:\n' +
+      '• Usar el binomio y las potencias de i.\n' +
+      '• Ejemplo: (1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i.\n\n' +
+      'Ecuaciones en ℂ: se igualan las partes reales y las partes imaginarias por separado.\n' +
+      'Si a + bi = c + di, entonces a = c y b = d.\n\n' +
+      'La ecuación z² = −1 tiene dos soluciones: z = i y z = −i.',
+  },
+]
+
+/* ================================================================== */
 export const UNIT5: Unit = {
   id: 'u5',
   title: 'NUMEROS COMPLEJOS',
   color: '#cc4444',
   modules: [
-    { id: 'intro', title: 'Forma Binómica', icon: 'a+bi', pool: pool_intro },
-    { id: 'geo', title: 'Conjugado y Módulo', icon: '|z|', pool: pool_geo },
-    { id: 'calc', title: 'Operaciones en ℂ', icon: 'ℂ', pool: pool_calc },
+    { id: 'intro', title: 'Forma Binómica', icon: 'a+bi', theory: theory_intro, pool: pool_intro },
+    { id: 'geo', title: 'Conjugado y Módulo', icon: '|z|', theory: theory_geo, pool: pool_geo },
+    { id: 'calc', title: 'Operaciones en ℂ', icon: 'ℂ', theory: theory_calc, pool: pool_calc },
   ],
 }

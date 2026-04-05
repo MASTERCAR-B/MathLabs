@@ -419,13 +419,145 @@ const pool_dem: { q: string; a: string; w: string[] }[] = [
 ]
 
 /* ================================================================== */
+/*  Teoría – Métodos de Demostración                                   */
+/* ================================================================== */
+
+const theory_met: { t: string; body: string }[] = [
+  {
+    t: 'Estructura de una demostración',
+    body:
+      'Toda demostración formal tiene tres componentes:\n\n' +
+      '• Hipótesis (H): lo que se supone verdadero.\n' +
+      '• Tesis (T): lo que se quiere demostrar.\n' +
+      '• Cuerpo (D): la cadena de razonamientos que conecta H con T.\n\n' +
+      'La forma general de un teorema es H ⇒ T ("si H entonces T").',
+  },
+  {
+    t: 'Método directo',
+    body:
+      'Se parte de la hipótesis H como verdadera y, mediante una cadena de implicaciones válidas, se llega a la tesis T.\n\n' +
+      'Esquema: H ⇒ P₁ ⇒ P₂ ⇒ … ⇒ T\n\n' +
+      'Ejemplo: "La suma de dos números impares es par".\n' +
+      'Sean x = 2k + 1 e y = 2q + 1 (impares).\n' +
+      'Entonces x + y = 2k + 1 + 2q + 1 = 2(k + q + 1), que es par. ∎',
+  },
+  {
+    t: 'Método indirecto (contrarrecíproco)',
+    body:
+      'En lugar de demostrar H ⇒ T, se demuestra su contrarrecíproca ¬T ⇒ ¬H, que es lógicamente equivalente.\n\n' +
+      'Esquema: suponer ¬T verdadera y deducir ¬H.\n\n' +
+      'Ejemplo: "Si n² es par, entonces n es par".\n' +
+      'Contrarrecíproca: "Si n es impar, entonces n² es impar".\n' +
+      'Si n = 2k + 1, entonces n² = (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, que es impar. ∎',
+  },
+  {
+    t: 'Método del absurdo (reducción al absurdo)',
+    body:
+      'Se supone que la hipótesis H es verdadera y la tesis T es falsa (es decir, H ∧ ¬T). A partir de esa suposición se desarrollan deducciones hasta llegar a una contradicción de la forma r ∧ ¬r.\n\n' +
+      'Al obtener la contradicción, se concluye que la suposición ¬T era incorrecta, y por lo tanto T es verdadera.\n\n' +
+      'Ejemplo: "Si sumamos un múltiplo de 6 y un número impar, el resultado es impar".\n' +
+      'Suponer lo contrario (el resultado es par) y deducir una contradicción con la hipótesis de que el sumando es impar. ∎',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Inducción y Sumatoria                                     */
+/* ================================================================== */
+
+const theory_ind: { t: string; body: string }[] = [
+  {
+    t: 'Principio de Inducción Matemática',
+    body:
+      'Para demostrar que una propiedad P(n) vale para todo n ∈ ℕ, se siguen tres pasos:\n\n' +
+      '1. Caso base: verificar que P(1) (o P(n₀)) es verdadera.\n' +
+      '2. Hipótesis inductiva: suponer que P(k) es verdadera para un k arbitrario.\n' +
+      '3. Paso inductivo: demostrar que P(k + 1) es verdadera usando la hipótesis inductiva.\n\n' +
+      'Si los tres pasos se cumplen, entonces P(n) es verdadera para todo n ≥ n₀.',
+  },
+  {
+    t: 'Ejemplo de inducción',
+    body:
+      'Demostrar: 1 + 2 + … + n = n(n + 1)/2.\n\n' +
+      'Caso base (n = 1): 1 = 1·2/2 = 1. ✓\n\n' +
+      'Hipótesis inductiva: suponer 1 + 2 + … + k = k(k + 1)/2.\n\n' +
+      'Paso inductivo: sumar (k + 1) a ambos lados:\n' +
+      '1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1)\n' +
+      '= (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2. ∎',
+  },
+  {
+    t: 'Notación de sumatoria (Σ)',
+    body:
+      'El símbolo Σ (sigma) representa una suma abreviada:\n\n' +
+      'Σ(i = 1 hasta n) aᵢ = a₁ + a₂ + … + aₙ\n\n' +
+      '• i es el índice de la sumatoria.\n' +
+      '• El límite inferior (1) indica dónde comienza.\n' +
+      '• El límite superior (n) indica dónde termina.',
+  },
+  {
+    t: 'Propiedades y fórmulas de sumatoria',
+    body:
+      'Propiedades fundamentales:\n' +
+      '• Σ(c · aᵢ) = c · Σ(aᵢ)  (constante que sale de la suma)\n' +
+      '• Σ(aᵢ + bᵢ) = Σ(aᵢ) + Σ(bᵢ)  (la suma se distribuye)\n\n' +
+      'Fórmulas útiles:\n' +
+      '• Σ(i = 1 hasta n) i = n(n + 1)/2\n' +
+      '• Σ(i = 1 hasta n) i² = n(n + 1)(2n + 1)/6\n' +
+      '• Σ(i = 1 hasta n) i³ = [n(n + 1)/2]²\n' +
+      '• Σ(i = 1 hasta n) c = c · n',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Demostraciones Aplicadas                                  */
+/* ================================================================== */
+
+const theory_dem: { t: string; body: string }[] = [
+  {
+    t: 'Paridad de números enteros',
+    body:
+      'Definiciones fundamentales:\n\n' +
+      '• Número par: n = 2k para algún k ∈ ℤ.\n' +
+      '• Número impar: n = 2k + 1 para algún k ∈ ℤ.\n' +
+      '• Múltiplo de m: n = m·k para algún k ∈ ℤ.',
+  },
+  {
+    t: 'Resultados clásicos de paridad',
+    body:
+      'Estas propiedades se demuestran usando las definiciones de par e impar:\n\n' +
+      '• Par + par = par:  2k + 2q = 2(k + q).\n' +
+      '• Impar + impar = par:  (2k + 1) + (2q + 1) = 2(k + q + 1).\n' +
+      '• Par + impar = impar:  2k + (2q + 1) = 2(k + q) + 1.\n' +
+      '• Par × cualquier entero = par:  2k · n = 2(kn).\n' +
+      '• Impar × impar = impar:  (2k + 1)(2q + 1) = 2(2kq + k + q) + 1.',
+  },
+  {
+    t: 'Irracionalidad de √2 (demostración por absurdo)',
+    body:
+      'Suponer que √2 es racional, es decir √2 = p/q con p, q ∈ ℤ, q ≠ 0 y fracción irreducible.\n\n' +
+      'Entonces 2 = p²/q², luego p² = 2q². Esto implica que p² es par, y por lo tanto p es par (p = 2k).\n\n' +
+      'Sustituyendo: (2k)² = 2q² → 4k² = 2q² → q² = 2k². Entonces q² es par, y q es par.\n\n' +
+      'Contradicción: p y q son ambos pares, pero la fracción era irreducible. Por lo tanto √2 es irracional. ∎\n\n' +
+      'El mismo método funciona para demostrar la irracionalidad de √5, √3, etc.',
+  },
+  {
+    t: 'Divisibilidad y otras demostraciones',
+    body:
+      'Propiedad: si a | b y a | c, entonces a | (b + c).\n' +
+      'Demostración: si b = a·k y c = a·m, entonces b + c = a·(k + m), luego a | (b + c). ∎\n\n' +
+      'Propiedad: racional + irracional = irracional.\n' +
+      'Demostración por absurdo: si r es racional y α es irracional, suponer r + α = s (racional).\n' +
+      'Entonces α = s − r, diferencia de racionales, sería racional. Contradicción. ∎',
+  },
+]
+
+/* ================================================================== */
 export const UNIT4: Unit = {
   id: 'u4',
   title: 'METODOS DE DEMOSTRACION',
   color: '#a05050',
   modules: [
-    { id: 'met', title: 'Métodos de Demostración', icon: 'H⇒T', pool: pool_met },
-    { id: 'ind', title: 'Inducción y Sumatoria', icon: 'Σ', pool: pool_ind },
-    { id: 'dem', title: 'Demostraciones Aplicadas', icon: '∴', pool: pool_dem },
+    { id: 'met', title: 'Métodos de Demostración', icon: 'H⇒T', theory: theory_met, pool: pool_met },
+    { id: 'ind', title: 'Inducción y Sumatoria', icon: 'Σ', theory: theory_ind, pool: pool_ind },
+    { id: 'dem', title: 'Demostraciones Aplicadas', icon: '∴', theory: theory_dem, pool: pool_dem },
   ],
 }

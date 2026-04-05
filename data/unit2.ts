@@ -447,6 +447,107 @@ const pool_venn: { q: string; a: string; w: string[] }[] = [
 ]
 
 /* ───────────────────────────────────────────
+   Teoría — Conjuntos y Notación
+   ─────────────────────────────────────────── */
+
+const theory_conj: { t: string; body: string }[] = [
+  {
+    t: '¿Qué es un conjunto?',
+    body: 'Un conjunto es una colección bien definida de objetos, llamados elementos.\nPor "bien definida" se entiende que, dado cualquier objeto, se puede decidir sin ambigüedad si pertenece o no al conjunto.\n\nEjemplos:\n• El conjunto de los días de la semana.\n• El conjunto de los números naturales pares menores que 10: {2, 4, 6, 8}.',
+  },
+  {
+    t: 'Notación por extensión',
+    body: 'Se listan todos los elementos entre llaves, separados por comas.\n\nEjemplo:\nA = {1, 2, 3, 4}\nB = {a, e, i, o, u}\n\nNota: el orden no importa y los elementos no se repiten. {1, 2, 3} = {3, 1, 2}.',
+  },
+  {
+    t: 'Notación por comprensión',
+    body: 'Se describe una propiedad que comparten todos los elementos del conjunto.\n\nForma general: A = {x ∈ Referencial / P(x)}\n\nEjemplos:\n• A = {x ∈ ℤ / x² < 10} → por extensión: {−3, −2, −1, 0, 1, 2, 3}\n• B = {x ∈ ℕ / x es par ∧ x ≤ 8} → por extensión: {2, 4, 6, 8}',
+  },
+  {
+    t: 'Cardinal de un conjunto',
+    body: 'El cardinal de un conjunto A, denotado |A| o #A, es la cantidad de elementos distintos que contiene.\n\nEjemplos:\n• Si A = {1, 2, 3} → |A| = 3\n• Si B = {a, b} → |B| = 2\n• |∅| = 0',
+  },
+  {
+    t: 'Conjunto vacío',
+    body: 'El conjunto vacío, denotado ∅ o { }, es el conjunto que no tiene ningún elemento.\n\nPropiedades importantes:\n• |∅| = 0\n• ∅ ⊂ A para todo conjunto A (el vacío es subconjunto de cualquier conjunto).\n• {∅} ≠ ∅ — el conjunto {∅} tiene un elemento (el propio conjunto vacío).\n\nEjemplo: {x ∈ ℕ / x² = −1} = ∅, porque ningún natural tiene cuadrado negativo.',
+  },
+  {
+    t: 'Pertenencia (∈) vs Inclusión (⊂)',
+    body: 'Son relaciones diferentes:\n\n• ∈ (pertenencia): relaciona un elemento con un conjunto.\n  Ejemplo: 3 ∈ {1, 2, 3}\n\n• ⊂ (inclusión): relaciona un conjunto con otro conjunto.\n  Ejemplo: {1, 2} ⊂ {1, 2, 3}\n\nError común: escribir {1} ∈ {1, 2, 3}. Lo correcto es {1} ⊂ {1, 2, 3} o bien 1 ∈ {1, 2, 3}.\n\nExcepción: {1} ∈ {1, 2, {1}} sí es verdadero, porque {1} es un elemento de ese conjunto.',
+  },
+  {
+    t: 'Conjunto universal U',
+    body: 'El conjunto universal (U) es el conjunto que contiene a todos los elementos del contexto o problema dado.\n\nTodo conjunto A considerado en un problema es subconjunto de U: A ⊂ U.\n\nEl universal depende del contexto:\n• Si hablamos de números naturales menores que 20, U = {1, 2, ..., 19}.\n• Si hablamos de personas de un país, U = todos los habitantes de ese país.',
+  },
+  {
+    t: 'Conjuntos numéricos',
+    body: 'Los principales conjuntos numéricos son:\n\n• ℕ (Naturales): {1, 2, 3, 4, ...} (algunos autores incluyen el 0)\n• ℤ (Enteros): {..., −2, −1, 0, 1, 2, ...}\n• ℚ (Racionales): números que se expresan como fracción p/q con q ≠ 0. Ej: 1/2, −3/4, 5\n• I (Irracionales): números que NO se pueden expresar como fracción. Ej: √2, π, e\n• ℝ (Reales): todos los anteriores juntos. ℝ = ℚ ∪ I\n\nRelación de inclusión:\nℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ\n\nLos irracionales y los racionales son disjuntos: ℚ ∩ I = ∅.',
+  },
+]
+
+/* ───────────────────────────────────────────
+   Teoría — Operaciones entre Conjuntos
+   ─────────────────────────────────────────── */
+
+const theory_ops: { t: string; body: string }[] = [
+  {
+    t: 'Unión (A ∪ B)',
+    body: 'La unión de A y B es el conjunto de elementos que están en A, en B, o en ambos.\n\nA ∪ B = {x / x ∈ A ∨ x ∈ B}\n\nEjemplo:\nSi A = {1, 2, 3} y B = {3, 4, 5}\nA ∪ B = {1, 2, 3, 4, 5}\n\nNota: los elementos comunes se escriben una sola vez.',
+  },
+  {
+    t: 'Intersección (A ∩ B)',
+    body: 'La intersección de A y B es el conjunto de elementos comunes a ambos conjuntos.\n\nA ∩ B = {x / x ∈ A ∧ x ∈ B}\n\nEjemplo:\nSi A = {1, 2, 3} y B = {3, 4, 5}\nA ∩ B = {3}\n\nSi A ∩ B = ∅, los conjuntos se llaman disjuntos.',
+  },
+  {
+    t: 'Diferencia (A − B)',
+    body: 'La diferencia A − B (o A \\ B) es el conjunto de elementos que están en A pero NO en B.\n\nA − B = {x / x ∈ A ∧ x ∉ B}\n\nEjemplo:\nSi A = {1, 2, 3} y B = {3, 4, 5}\nA − B = {1, 2}\nB − A = {4, 5}\n\nImportante: A − B ≠ B − A en general (no es conmutativa).',
+  },
+  {
+    t: 'Complemento (Ā)',
+    body: 'El complemento de A (escrito Ā, Aᶜ o A\') es el conjunto de elementos del universal U que NO están en A.\n\nĀ = U − A = {x ∈ U / x ∉ A}\n\nEjemplo:\nSi U = {1, 2, 3, 4, 5} y A = {1, 3, 5}\nĀ = {2, 4}\n\nPropiedades:\n• A ∪ Ā = U\n• A ∩ Ā = ∅\n• El complemento del complemento es el conjunto original: (Ā)̄ = A',
+  },
+  {
+    t: 'Diferencia simétrica (A △ B)',
+    body: 'La diferencia simétrica contiene los elementos que están en A o en B, pero NO en ambos.\n\nA △ B = (A − B) ∪ (B − A)\nEquivalentemente: A △ B = (A ∪ B) − (A ∩ B)\n\nEjemplo:\nSi A = {1, 2, 3} y B = {3, 4, 5}\nA △ B = {1, 2} ∪ {4, 5} = {1, 2, 4, 5}\n\nSi A = B, entonces A △ B = ∅.',
+  },
+  {
+    t: 'Propiedades de las operaciones',
+    body: 'Las operaciones de conjuntos cumplen varias propiedades:\n\nConmutativa:\n• A ∪ B = B ∪ A\n• A ∩ B = B ∩ A\n\nAsociativa:\n• (A ∪ B) ∪ C = A ∪ (B ∪ C)\n• (A ∩ B) ∩ C = A ∩ (B ∩ C)\n\nDistributiva:\n• A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)\n• A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)\n\nIdempotencia:\n• A ∪ A = A\n• A ∩ A = A\n\nElemento neutro:\n• A ∪ ∅ = A\n• A ∩ U = A',
+  },
+  {
+    t: 'Leyes de De Morgan',
+    body: 'Las leyes de De Morgan relacionan complemento con unión e intersección:\n\n1.ª ley: (A ∪ B)̄ = Ā ∩ B̄\nEl complemento de la unión es la intersección de los complementos.\n\n2.ª ley: (A ∩ B)̄ = Ā ∪ B̄\nEl complemento de la intersección es la unión de los complementos.\n\nEjemplo:\nSi U = {1,2,3,4,5,6}, A = {1,2,3}, B = {2,3,4}\nA ∪ B = {1,2,3,4} → (A ∪ B)̄ = {5,6}\nĀ = {4,5,6}, B̄ = {1,5,6} → Ā ∩ B̄ = {5,6} ✓',
+  },
+]
+
+/* ───────────────────────────────────────────
+   Teoría — Cardinal y Venn
+   ─────────────────────────────────────────── */
+
+const theory_venn: { t: string; body: string }[] = [
+  {
+    t: 'Diagramas de Venn',
+    body: 'Los diagramas de Venn son representaciones gráficas de conjuntos mediante figuras cerradas (generalmente círculos) dentro de un rectángulo que representa el conjunto universal U.\n\nCada región del diagrama corresponde a una operación entre conjuntos:\n• La zona donde se superponen los círculos → intersección.\n• La zona de un círculo sin superposición → parte exclusiva de ese conjunto.\n• La zona fuera de todos los círculos → complemento de la unión.\n\nPara 2 conjuntos se forman 4 regiones.\nPara 3 conjuntos se forman 8 regiones.',
+  },
+  {
+    t: 'Inclusión-exclusión para 2 conjuntos',
+    body: 'La fórmula de inclusión-exclusión permite calcular el cardinal de la unión:\n\n|A ∪ B| = |A| + |B| − |A ∩ B|\n\nSe resta |A ∩ B| porque al sumar |A| + |B| los elementos comunes se cuentan dos veces.\n\nEjemplo:\n|A| = 10, |B| = 8, |A ∩ B| = 3\n|A ∪ B| = 10 + 8 − 3 = 15\n\nDe aquí también se puede despejar cualquier incógnita:\n|A ∩ B| = |A| + |B| − |A ∪ B|',
+  },
+  {
+    t: 'Inclusión-exclusión para 3 conjuntos',
+    body: 'Para tres conjuntos A, B y C la fórmula se extiende:\n\n|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|\n\nSe suman los individuales, se restan las intersecciones de pares (porque se contaron doble) y se suma la intersección triple (porque se restó de más).\n\nEjemplo:\n|A| = 12, |B| = 10, |C| = 8\n|A ∩ B| = 4, |A ∩ C| = 3, |B ∩ C| = 2, |A ∩ B ∩ C| = 1\n|A ∪ B ∪ C| = 12 + 10 + 8 − 4 − 3 − 2 + 1 = 22',
+  },
+  {
+    t: 'Problemas de encuesta',
+    body: 'Los problemas de encuesta piden distribuir personas en regiones del diagrama de Venn.\n\nEstrategia general:\n1. Empezar siempre por la intersección más interna (centro del diagrama).\n2. Completar las intersecciones de pares restando lo que ya se colocó.\n3. Completar las partes exclusivas de cada conjunto.\n4. Calcular la zona exterior: |U| − |A ∪ B ∪ C|.\n\nEjemplo (2 conjuntos):\nDe 80 estudiantes, 50 practican fútbol, 35 básquet y 20 ambos.\n• Solo fútbol: 50 − 20 = 30\n• Solo básquet: 35 − 20 = 15\n• Ninguno: 80 − (30 + 20 + 15) = 15',
+  },
+  {
+    t: 'Conjuntos disjuntos',
+    body: 'Dos conjuntos A y B son disjuntos cuando no tienen elementos en común:\n\nA ∩ B = ∅\n\nEn este caso la fórmula de inclusión-exclusión se simplifica:\n|A ∪ B| = |A| + |B|\n\nEn un diagrama de Venn, los círculos de conjuntos disjuntos no se superponen.\n\nEjemplo:\nA = {1, 2, 3}, B = {4, 5, 6} → A ∩ B = ∅\n|A ∪ B| = 3 + 3 = 6',
+  },
+]
+
+/* ───────────────────────────────────────────
    Exportación de la unidad
    ─────────────────────────────────────────── */
 
@@ -455,8 +556,8 @@ export const UNIT2: Unit = {
   title: 'TEORIA DE CONJUNTOS',
   color: '#d05a5a',
   modules: [
-    { id: 'conj', title: 'Conjuntos y Notación', icon: '{ }', pool: pool_conj },
-    { id: 'ops', title: 'Operaciones entre Conjuntos', icon: '∪', pool: pool_ops },
-    { id: 'venn', title: 'Cardinal y Venn', icon: '◎', pool: pool_venn },
+    { id: 'conj', title: 'Conjuntos y Notación', icon: '{ }', pool: pool_conj, theory: theory_conj },
+    { id: 'ops', title: 'Operaciones entre Conjuntos', icon: '∪', pool: pool_ops, theory: theory_ops },
+    { id: 'venn', title: 'Cardinal y Venn', icon: '◎', pool: pool_venn, theory: theory_venn },
   ],
 }

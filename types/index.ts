@@ -11,10 +11,16 @@ export interface GenericQuestion {
 
 export type QuestionAny = GenericQuestion
 
+export interface TheorySection {
+  t: string
+  body: string
+}
+
 export interface Module {
   id: string
   title: string
   icon: string
+  theory: TheorySection[]
   pool: QuestionAny[]
 }
 

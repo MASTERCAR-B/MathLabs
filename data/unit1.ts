@@ -484,6 +484,175 @@ const pool_leyes = [
 ]
 
 /* ================================================================== */
+/*  Teoría – Proposiciones y Conectivos                                */
+/* ================================================================== */
+
+const theory_prop: { t: string; body: string }[] = [
+  {
+    t: '¿Qué es una proposición?',
+    body:
+      'Una proposición es un enunciado declarativo que puede ser verdadero (V) o falso (F), pero no ambos a la vez.\n\n' +
+      'Ejemplos de proposiciones:\n' +
+      '• "El número 5 es primo" → V\n' +
+      '• "La Luna es un planeta" → F\n\n' +
+      'NO son proposiciones:\n' +
+      '• "¿Qué hora es?" (pregunta)\n' +
+      '• "¡Cierra la puerta!" (orden)\n' +
+      '• "x + 2 = 5" (depende del valor de x)',
+  },
+  {
+    t: 'Proposiciones simples y compuestas',
+    body:
+      'Una proposición simple no contiene conectivos lógicos. Se representa con letras minúsculas: p, q, r, …\n\n' +
+      'Ejemplo: p = "Hoy llueve"\n\n' +
+      'Una proposición compuesta se forma al unir proposiciones simples mediante conectivos lógicos.\n\n' +
+      'Ejemplo: "Hoy llueve y hace frío" → p ∧ q',
+  },
+  {
+    t: 'Conectivos lógicos',
+    body:
+      'Los conectivos lógicos permiten formar proposiciones compuestas:\n\n' +
+      '• Negación (¬p): invierte el valor de verdad. Si p es V, ¬p es F y viceversa.\n\n' +
+      '• Conjunción (p ∧ q): es V solo si ambas proposiciones son V.\n\n' +
+      '• Disyunción inclusiva (p ∨ q): es F solo si ambas proposiciones son F.\n\n' +
+      '• Disyunción exclusiva (p ⊻ q): es V cuando exactamente una de las dos es V.\n\n' +
+      '• Condicional (p ⇒ q): es F únicamente cuando p es V y q es F. Se lee "si p entonces q".\n\n' +
+      '• Bicondicional (p ⇔ q): es V cuando ambas proposiciones tienen el mismo valor de verdad. Se lee "p si y solo si q".',
+  },
+  {
+    t: 'Recíproca, Contraria y Contrarrecíproca',
+    body:
+      'Dada una implicación p ⇒ q, se definen tres proposiciones relacionadas:\n\n' +
+      '• Recíproca: q ⇒ p (se intercambian antecedente y consecuente).\n\n' +
+      '• Contraria (inversa): ¬p ⇒ ¬q (se niegan ambas).\n\n' +
+      '• Contrarrecíproca: ¬q ⇒ ¬p (se intercambian y se niegan).\n\n' +
+      'Dato importante: la contrarrecíproca es siempre lógicamente equivalente a la implicación original.\n' +
+      'Es decir: p ⇒ q ≡ ¬q ⇒ ¬p.',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Tablas de Verdad                                          */
+/* ================================================================== */
+
+const theory_tv: { t: string; body: string }[] = [
+  {
+    t: '¿Qué es una tabla de verdad?',
+    body:
+      'Una tabla de verdad es una herramienta que muestra todos los posibles valores de verdad de una proposición compuesta, ' +
+      'según los valores de sus variables.\n\n' +
+      'Si la proposición tiene n variables, la tabla tendrá 2ⁿ filas.\n' +
+      '• 1 variable → 2 filas\n' +
+      '• 2 variables → 4 filas\n' +
+      '• 3 variables → 8 filas\n' +
+      '• 4 variables → 16 filas',
+  },
+  {
+    t: 'Cómo construir una tabla de verdad',
+    body:
+      'Paso 1: Identificar las variables (p, q, r, …).\n' +
+      'Paso 2: Crear las 2ⁿ filas con todas las combinaciones de V y F.\n' +
+      'Paso 3: Evaluar las sub-expresiones de adentro hacia afuera.\n' +
+      'Paso 4: Calcular el valor final de la proposición compuesta.\n\n' +
+      'Ejemplo para p ⇒ q:\n' +
+      '  p | q | p ⇒ q\n' +
+      '  V | V |   V\n' +
+      '  V | F |   F\n' +
+      '  F | V |   V\n' +
+      '  F | F |   V\n\n' +
+      'Recordar: p ⇒ q solo es F cuando p es V y q es F.',
+  },
+  {
+    t: 'Tautología, Contradicción y Contingencia',
+    body:
+      'Según los resultados de la tabla de verdad, una proposición compuesta se clasifica en:\n\n' +
+      '• Tautología: la columna final tiene V en todas las filas. Siempre es verdadera sin importar los valores de las variables.\n' +
+      '  Ejemplo: p ∨ ¬p es siempre V.\n\n' +
+      '• Contradicción: la columna final tiene F en todas las filas. Siempre es falsa.\n' +
+      '  Ejemplo: p ∧ ¬p es siempre F.\n\n' +
+      '• Contingencia: la columna final tiene tanto V como F. Su valor depende de las variables.\n' +
+      '  Ejemplo: p ∧ q es V solo cuando ambas son V.',
+  },
+]
+
+/* ================================================================== */
+/*  Teoría – Leyes y Cuantificadores                                   */
+/* ================================================================== */
+
+const theory_leyes: { t: string; body: string }[] = [
+  {
+    t: 'Leyes de De Morgan',
+    body:
+      'Estas leyes permiten distribuir la negación sobre conjunciones y disyunciones:\n\n' +
+      '• ¬(p ∧ q) ≡ ¬p ∨ ¬q\n' +
+      '  "La negación de una conjunción es la disyunción de las negaciones."\n\n' +
+      '• ¬(p ∨ q) ≡ ¬p ∧ ¬q\n' +
+      '  "La negación de una disyunción es la conjunción de las negaciones."\n\n' +
+      'Ejemplo: ¬(Llueve ∧ Hace frío) ≡ No llueve ∨ No hace frío.',
+  },
+  {
+    t: 'Doble negación e Idempotencia',
+    body:
+      'Doble negación (involución):\n' +
+      '• ¬(¬p) ≡ p\n' +
+      '  Negar dos veces devuelve el valor original.\n\n' +
+      'Idempotencia:\n' +
+      '• p ∧ p ≡ p\n' +
+      '• p ∨ p ≡ p\n' +
+      '  Repetir la misma proposición con ∧ o ∨ no cambia su valor.',
+  },
+  {
+    t: 'Absorción',
+    body:
+      'Las leyes de absorción simplifican expresiones donde una variable "absorbe" a la otra:\n\n' +
+      '• p ∧ (p ∨ q) ≡ p\n' +
+      '• p ∨ (p ∧ q) ≡ p\n\n' +
+      'Ejemplo: si p = "Estudio" y q = "Apruebo":\n' +
+      '  "Estudio y (Estudio o Apruebo)" se simplifica a "Estudio".',
+  },
+  {
+    t: 'Conmutativa, Asociativa y Distributiva',
+    body:
+      'Conmutativa: el orden no altera el resultado.\n' +
+      '• p ∧ q ≡ q ∧ p\n' +
+      '• p ∨ q ≡ q ∨ p\n\n' +
+      'Asociativa: la agrupación no altera el resultado.\n' +
+      '• (p ∧ q) ∧ r ≡ p ∧ (q ∧ r)\n' +
+      '• (p ∨ q) ∨ r ≡ p ∨ (q ∨ r)\n\n' +
+      'Distributiva: permite distribuir un conectivo sobre otro.\n' +
+      '• p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)\n' +
+      '• p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)',
+  },
+  {
+    t: 'Elementos neutros y Complemento',
+    body:
+      'Elementos neutros:\n' +
+      '• p ∧ V ≡ p  (V es neutro de la conjunción)\n' +
+      '• p ∨ F ≡ p  (F es neutro de la disyunción)\n\n' +
+      'Elementos dominantes:\n' +
+      '• p ∧ F ≡ F\n' +
+      '• p ∨ V ≡ V\n\n' +
+      'Complemento:\n' +
+      '• p ∧ ¬p ≡ F  (contradicción)\n' +
+      '• p ∨ ¬p ≡ V  (tautología)',
+  },
+  {
+    t: 'Cuantificadores',
+    body:
+      'Los cuantificadores se usan para expresar proposiciones sobre conjuntos de elementos.\n\n' +
+      '• Cuantificador universal (∀): "Para todo x se cumple P(x)".\n' +
+      '  Ejemplo: ∀x: (x es par ⇒ x es divisible por 2)\n\n' +
+      '• Cuantificador existencial (∃): "Existe al menos un x tal que P(x)".\n' +
+      '  Ejemplo: ∃x: (x es primo ∧ x es par)  → se cumple con x = 2.\n\n' +
+      'Negación de cuantificadores:\n' +
+      '• ¬(∀x: P(x)) ≡ ∃x: ¬P(x)\n' +
+      '  "No todos cumplen P" equivale a "existe alguno que no cumple P".\n\n' +
+      '• ¬(∃x: P(x)) ≡ ∀x: ¬P(x)\n' +
+      '  "No existe ninguno que cumpla P" equivale a "todos no cumplen P".',
+  },
+]
+
+/* ================================================================== */
 /*  Unidad 1 — Lógica Proposicional                                   */
 /* ================================================================== */
 
@@ -492,8 +661,8 @@ export const UNIT1: Unit = {
   title: 'LOGICA PROPOSICIONAL',
   color: '#c04040',
   modules: [
-    { id: 'prop', title: 'Proposiciones y Conectivos', icon: '∧', pool: pool_prop },
-    { id: 'tv', title: 'Tablas de Verdad', icon: 'T/F', pool: pool_tv },
-    { id: 'leyes', title: 'Leyes y Cuantificadores', icon: '∀', pool: pool_leyes },
+    { id: 'prop', title: 'Proposiciones y Conectivos', icon: '∧', theory: theory_prop, pool: pool_prop },
+    { id: 'tv', title: 'Tablas de Verdad', icon: 'T/F', theory: theory_tv, pool: pool_tv },
+    { id: 'leyes', title: 'Leyes y Cuantificadores', icon: '∀', theory: theory_leyes, pool: pool_leyes },
   ],
 }
