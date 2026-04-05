@@ -13,9 +13,7 @@ export default function SplashPageClient() {
 
   useEffect(() => { setHydrated(true) }, [])
 
-  const handleStart = () => {
-    router.push('/units')
-  }
+  const handleStart = () => { router.push('/units') }
 
   const done = hydrated ? cntDone() : 0
   const total = totalMods()
@@ -23,66 +21,39 @@ export default function SplashPageClient() {
 
   return (
     <div id="app" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '90dvh', textAlign: 'center' }}>
-      {/* Logo area */}
-      <div style={{ marginBottom: 32 }}>
-        <div
-          className="pxf"
-          style={{
-            fontSize: '1.2rem',
-            color: '#c04040',
-            marginBottom: 8,
-            letterSpacing: 4,
-          }}
-        >
+      <div style={{ marginBottom: 40 }}>
+        <div className="pxf" style={{ fontSize: '1.6rem', color: '#c04040', marginBottom: 10, letterSpacing: 4 }}>
           MATHLABS
         </div>
-        <div
-          className="pxf"
-          style={{ fontSize: '0.3rem', color: 'var(--t3)', letterSpacing: 2 }}
-        >
+        <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t3)', letterSpacing: 2 }}>
           MATEMATICA PIXEL-ART
         </div>
       </div>
 
-      {/* Decorative math symbols */}
-      <div
-        style={{
-          fontSize: '1.8rem',
-          fontFamily: "var(--font-body), monospace",
-          color: 'var(--t3)',
-          marginBottom: 32,
-          letterSpacing: 12,
-          opacity: 0.4,
-        }}
-      >
+      <div style={{ fontSize: '2.5rem', fontFamily: "var(--font-body), monospace", color: 'var(--t3)', marginBottom: 40, letterSpacing: 12, opacity: 0.4 }}>
         ∑ ∀ ∈ ℝ ∧ ℂ
       </div>
 
-      {/* Stats */}
       {hydrated && xp > 0 && (
-        <div className="px-panel" style={{ marginBottom: 20, width: '100%', maxWidth: 300 }}>
+        <div className="px-panel" style={{ marginBottom: 24, width: '100%', maxWidth: 320 }}>
           <div style={{ display: 'flex', justifyContent: 'space-around' }}>
             <div style={{ textAlign: 'center' }}>
-              <div className="pxf" style={{ fontSize: '0.3rem', color: 'var(--t3)', marginBottom: 4 }}>NIVEL</div>
-              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.2rem', color: 'var(--accent)' }}>{level}</div>
+              <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t3)', marginBottom: 6 }}>NIVEL</div>
+              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.6rem', color: 'var(--accent)' }}>{level}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div className="pxf" style={{ fontSize: '0.3rem', color: 'var(--t3)', marginBottom: 4 }}>XP</div>
-              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.2rem', color: 'var(--accent)' }}>{xp}</div>
+              <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t3)', marginBottom: 6 }}>XP</div>
+              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.6rem', color: 'var(--accent)' }}>{xp}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div className="pxf" style={{ fontSize: '0.3rem', color: 'var(--t3)', marginBottom: 4 }}>MODULOS</div>
-              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.2rem', color: 'var(--accent)' }}>{done}/{total}</div>
+              <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t3)', marginBottom: 6 }}>MODULOS</div>
+              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.6rem', color: 'var(--accent)' }}>{done}/{total}</div>
             </div>
           </div>
         </div>
       )}
 
-      <button
-        className="btn btn-p"
-        onClick={handleStart}
-        style={{ fontSize: '0.5rem', padding: '14px 32px' }}
-      >
+      <button className="btn btn-p" onClick={handleStart} style={{ fontSize: '0.75rem', padding: '16px 40px' }}>
         {hydrated && xp > 0 ? 'CONTINUAR' : 'COMENZAR'}
       </button>
     </div>

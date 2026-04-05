@@ -16,50 +16,40 @@ export default function ModuleResults() {
   const stars = avg >= 90 ? 3 : avg >= 60 ? 2 : 1
 
   return (
-    <div className="px-panel" style={{ textAlign: 'center', padding: 28 }}>
-      <div className="pxf" style={{ fontSize: '0.5rem', color: 'var(--green)', marginBottom: 16 }}>
+    <div className="px-panel" style={{ textAlign: 'center', padding: 32 }}>
+      <div className="pxf" style={{ fontSize: '0.75rem', color: 'var(--green)', marginBottom: 18 }}>
         MODULO COMPLETADO
       </div>
 
-      <div className="pxf" style={{ fontSize: '0.4rem', color: 'var(--t1)', marginBottom: 16 }}>
+      <div className="pxf" style={{ fontSize: '0.65rem', color: 'var(--t1)', marginBottom: 18 }}>
         {mod.title}
       </div>
 
-      <div className="stars" style={{ marginBottom: 20 }}>
+      <div className="stars" style={{ marginBottom: 24 }}>
         {[1, 2, 3].map((s) => (
           <span key={s} className={s <= stars ? 'on' : 'off'}>&#9733;</span>
         ))}
       </div>
 
-      <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.5rem', color: 'var(--t1)', marginBottom: 4 }}>
+      <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '2rem', color: 'var(--t1)', marginBottom: 6 }}>
         {avg}%
       </div>
-      <div className="pxf" style={{ fontSize: '0.3rem', color: 'var(--t2)', marginBottom: 20 }}>
+      <div className="pxf" style={{ fontSize: '0.55rem', color: 'var(--t2)', marginBottom: 24 }}>
         PROMEDIO GENERAL
       </div>
 
-      {/* Per-round scores */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginBottom: 24 }}>
-        {p &&
-          p.scores.map((s, i) => (
-            <div key={i} style={{ textAlign: 'center' }}>
-              <div className="pxf" style={{ fontSize: '0.3rem', color: 'var(--t3)', marginBottom: 4 }}>
-                R{i + 1}
-              </div>
-              <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.1rem', color: 'var(--t1)' }}>
-                {s}%
-              </div>
-            </div>
-          ))}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 20, marginBottom: 28 }}>
+        {p && p.scores.map((s, i) => (
+          <div key={i} style={{ textAlign: 'center' }}>
+            <div className="pxf" style={{ fontSize: '0.5rem', color: 'var(--t3)', marginBottom: 6 }}>R{i + 1}</div>
+            <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.4rem', color: 'var(--t1)' }}>{s}%</div>
+          </div>
+        ))}
       </div>
 
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button className="btn btn-s" onClick={resetModule} style={{ flex: 1 }}>
-          REINICIAR
-        </button>
-        <button className="btn btn-p" onClick={goHome} style={{ flex: 1 }}>
-          VOLVER
-        </button>
+      <div style={{ display: 'flex', gap: 10 }}>
+        <button className="btn btn-s" onClick={resetModule} style={{ flex: 1 }}>REINICIAR</button>
+        <button className="btn btn-p" onClick={goHome} style={{ flex: 1 }}>VOLVER</button>
       </div>
     </div>
   )

@@ -27,37 +27,22 @@ export default function UnitsPageClient() {
         tagColor="var(--accent)"
       />
 
-      {/* Stats bar */}
       {hydrated && (
-        <div
-          className="px-panel"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-around',
-            textAlign: 'center',
-            marginBottom: 12,
-            padding: '10px',
-          }}
-        >
+        <div className="px-panel" style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center', marginBottom: 14, padding: '12px' }}>
           <div>
-            <div className="pxf" style={{ fontSize: '0.25rem', color: 'var(--t3)' }}>XP</div>
-            <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1rem', color: 'var(--accent)' }}>{xp}</div>
+            <div className="pxf" style={{ fontSize: '0.5rem', color: 'var(--t3)' }}>XP</div>
+            <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.4rem', color: 'var(--accent)' }}>{xp}</div>
           </div>
           <div>
-            <div className="pxf" style={{ fontSize: '0.25rem', color: 'var(--t3)' }}>RACHA</div>
-            <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1rem', color: 'var(--gold)' }}>{bestStreak}</div>
+            <div className="pxf" style={{ fontSize: '0.5rem', color: 'var(--t3)' }}>RACHA</div>
+            <div style={{ fontFamily: "var(--font-body), monospace", fontSize: '1.4rem', color: 'var(--gold)' }}>{bestStreak}</div>
           </div>
         </div>
       )}
 
       <div className="mgrid">
         {UNITS.map((u, i) => (
-          <UnitCard
-            key={u.id}
-            unit={u}
-            unitIndex={i}
-            onClick={() => router.push(`/units/${u.id}`)}
-          />
+          <UnitCard key={u.id} unit={u} unitIndex={i} onClick={() => router.push(`/units/${u.id}`)} />
         ))}
       </div>
     </div>

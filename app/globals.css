@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── MathLabs — calm pixel-art dark theme ── */
+/* ── MathLabs — calm pixel-art dark theme, RED accent ── */
 
 :root {
   --bg:       #0e0a0a;
@@ -26,14 +26,15 @@ html, body {
   background: var(--bg);
   color: var(--t1);
   font-family: var(--font-body), 'Courier New', monospace;
+  font-size: 18px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 #app {
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
-  padding: 12px 10px 60px;
+  padding: 16px 14px 70px;
   min-height: 100dvh;
 }
 
@@ -44,17 +45,18 @@ html, body {
 .px-panel {
   background: var(--panel);
   border: 1px solid var(--bdr);
-  border-radius: 6px;
-  padding: 14px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
+/* ── Buttons ── */
 .btn {
   font-family: var(--font-pixel), monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   border: 1px solid var(--bdr);
-  border-radius: 4px;
-  padding: 10px 18px;
+  border-radius: 6px;
+  padding: 14px 24px;
   cursor: pointer;
   transition: all 0.15s;
   background: var(--bg3);
@@ -78,61 +80,64 @@ html, body {
 
 .sec-title {
   font-family: var(--font-pixel), monospace;
-  font-size: 0.45rem;
+  font-size: 0.65rem;
   text-align: center;
   color: var(--t3);
-  margin: 20px 0 12px;
+  margin: 24px 0 14px;
   letter-spacing: 2px;
 }
 
+/* ── Module grid ── */
 .mgrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
+/* ── Top bar ── */
 .topbar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--bdr);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .topbar .back {
   background: none;
   border: 1px solid var(--bdr);
-  border-radius: 4px;
+  border-radius: 5px;
   color: var(--t2);
   font-family: var(--font-pixel), monospace;
-  font-size: 0.35rem;
-  padding: 6px 10px;
+  font-size: 0.6rem;
+  padding: 8px 12px;
   cursor: pointer;
 }
 .topbar .back:hover { border-color: var(--accent); color: var(--t1); }
 .topbar h2 {
   font-family: var(--font-pixel), monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   color: var(--t1);
   flex: 1;
 }
 .topbar .tag {
   font-family: var(--font-pixel), monospace;
-  font-size: 0.3rem;
-  padding: 4px 8px;
+  font-size: 0.55rem;
+  padding: 5px 10px;
   border: 1px solid var(--bdr);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--t2);
 }
 
+/* ── Feedback bar ── */
 .feedback-bar {
   text-align: center;
-  padding: 10px;
-  border-radius: 5px;
+  padding: 14px;
+  border-radius: 6px;
   font-family: var(--font-pixel), monospace;
-  font-size: 0.4rem;
-  margin-top: 10px;
+  font-size: 0.65rem;
+  margin-top: 12px;
 }
 .feedback-bar.correct {
   background: rgba(90, 154, 106, 0.15);
@@ -145,33 +150,36 @@ html, body {
   color: var(--red);
 }
 
+/* ── Progress bar ── */
 .progress-track {
   background: var(--bg3);
-  border-radius: 3px;
-  height: 6px;
+  border-radius: 4px;
+  height: 8px;
   overflow: hidden;
 }
 .progress-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: 4px;
   transition: width 0.3s ease;
   background: var(--accent);
 }
 
+/* ── Option buttons ── */
 .opt-btn {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 12px 14px;
-  margin-bottom: 6px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
   border: 1px solid var(--bdr);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--panel);
   color: var(--t1);
   font-family: var(--font-body), monospace;
-  font-size: 0.85rem;
+  font-size: 1.15rem;
   cursor: pointer;
   transition: all 0.12s;
+  line-height: 1.4;
 }
 .opt-btn:hover:not(:disabled) {
   border-color: var(--accent);
@@ -190,6 +198,7 @@ html, body {
   border-color: var(--green);
 }
 
+/* ── Scanlines ── */
 .scanlines {
   pointer-events: none;
   position: fixed;
@@ -204,11 +213,12 @@ html, body {
   );
 }
 
+/* ── Stars ── */
 .stars {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 2rem;
 }
 .stars .on { color: var(--gold); }
 .stars .off { color: var(--t3); opacity: 0.3; }
