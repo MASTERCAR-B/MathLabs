@@ -16,11 +16,26 @@ export interface TheorySection {
   body: string
 }
 
+export interface ProofStep {
+  label: string
+  content: string
+  type: 'hypothesis' | 'definition' | 'development' | 'conclusion' | 'contradiction'
+}
+
+export interface ProofExercise {
+  id: string
+  title: string
+  statement: string
+  steps: ProofStep[]
+}
+
 export interface Module {
   id: string
   title: string
   icon: string
+  color?: string
   theory: TheorySection[]
+  proofs?: ProofExercise[]
   pool: QuestionAny[]
 }
 

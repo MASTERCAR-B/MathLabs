@@ -302,3 +302,9 @@ body::after {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 8px var(--glow);
 }
+
+/* ── Proof step reveal animation ── */
+@keyframes proofStepIn {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
